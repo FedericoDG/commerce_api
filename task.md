@@ -55,7 +55,7 @@
   - Configurar servicio API y dependencia saludable de DB.
   - **Verificación:** `docker compose up --build` levanta PostgreSQL y la API.
 
-- [ ] **T-007 — Prisma y primera migración**
+- [x] **T-007 — Prisma y primera migración**
   - Configurar Prisma y `schema.prisma`.
   - Definir enums y modelos iniciales según `plan.md`.
   - Configurar UUIDs, relaciones, índices y restricciones.
@@ -287,6 +287,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 6
+- Completadas: 7
 - En progreso: 0
 - Bloqueadas: 0
