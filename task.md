@@ -79,7 +79,7 @@
   - Mapearlos al contrato JSON de la SDD.
   - **Verificación:** tests unitarios de status, code y formato de error.
 
-- [ ] **T-011 — Validación Zod reutilizable**
+- [x] **T-011 — Validación Zod reutilizable**
   - Crear middleware para validar body, params y query.
   - Rechazar campos desconocidos en cuerpos de escritura.
   - **Verificación:** requests inválidos reciben 400 con detalles seguros.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 10
+- Completadas: 11
 - En progreso: 0
 - Bloqueadas: 0
