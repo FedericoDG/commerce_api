@@ -181,7 +181,7 @@
 
 ## Fase 7 — Pedidos
 
-- [ ] **T-027 — Crear pedido**
+- [x] **T-027 — Crear pedido**
   - Implementar `POST /orders`.
   - Validar customer, entre 1 y 50 ítems, productos no repetidos y cantidades positivas.
   - Obtener precios desde catálogo; ignorar/rechazar precio y subtotal enviados.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 26
+- Completadas: 27
 - En progreso: 0
 - Bloqueadas: 0
