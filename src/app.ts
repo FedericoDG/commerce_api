@@ -6,6 +6,7 @@ import { getEnv } from './config/env.js';
 import { checkDatabaseConnection } from './config/database.js';
 import { errorHandler } from './middlewares/error-handler.js';
 import { notFoundHandler } from './middlewares/not-found.js';
+import { createAuthRateLimiter } from './shared/security/rate-limit.js';
 
 const JSON_BODY_LIMIT = '100kb';
 
@@ -23,6 +24,7 @@ export function createApp(): Express {
   );
   app.use(cookieParser());
   app.use(express.json({ limit: JSON_BODY_LIMIT }));
+  app.use('/api/v1/auth', createAuthRateLimiter());
 
   app.get('/health', (_request, response) => {
     response.status(200).json({

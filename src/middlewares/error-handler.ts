@@ -9,6 +9,14 @@ function isBodyParserSyntaxError(error: unknown): error is BodyParserSyntaxError
   return error instanceof SyntaxError && (error as BodyParserSyntaxError).status === 400;
 }
 
+function isPayloadTooLargeError(error: unknown): boolean {
+  if (typeof error !== 'object' || error === null) {
+    return false;
+  }
+
+  return (error as { status?: unknown }).status === 413;
+}
+
 export function errorHandler(
   error: unknown,
   request: Request,
@@ -21,6 +29,17 @@ export function errorHandler(
       error: {
         code: 'VALIDATION_ERROR',
         message: 'Invalid JSON body',
+      },
+    });
+    return;
+  }
+
+  if (isPayloadTooLargeError(error)) {
+    response.status(413).json({
+      success: false,
+      error: {
+        code: 'PAYLOAD_TOO_LARGE',
+        message: 'Request body too large',
       },
     });
     return;

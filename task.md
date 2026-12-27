@@ -89,7 +89,7 @@
   - Aplicar máximo 100 y whitelist de ordenamiento.
   - **Verificación:** tests de límites, defaults y parámetros no permitidos.
 
-- [ ] **T-013 — Seguridad HTTP común**
+- [x] **T-013 — Seguridad HTTP común**
   - Configurar CORS restrictivo, Helmet, límite de body y rate limiting para auth.
   - Asegurar que stack traces no se expongan en producción.
   - **Verificación:** tests de configuración y errores de producción.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 12
+- Completadas: 13
 - En progreso: 0
 - Bloqueadas: 0
