@@ -189,7 +189,7 @@
   - Crear pedido `PENDING` sin modificar stock.
   - **Verificación:** AC-014, AC-015 y AC-016.
 
-- [ ] **T-028 — Listar y consultar pedidos**
+- [x] **T-028 — Listar y consultar pedidos**
   - Implementar `GET /orders` y `GET /orders/:id`.
   - Agregar filtros status, customerId, from, to, page, limit y sortOrder.
   - **Verificación:** filtros, paginación y permisos ADMIN/STAFF.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 27
+- Completadas: 28
 - En progreso: 0
 - Bloqueadas: 0

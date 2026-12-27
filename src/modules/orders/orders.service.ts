@@ -1,9 +1,20 @@
 import { Prisma } from '@prisma/client';
 import { getPrisma } from '../../config/database.js';
 import { getEnv } from '../../config/env.js';
-import { BusinessRuleError, ValidationError } from '../../shared/errors/index.js';
-import type { CreateOrderInput } from './orders.schemas.js';
+import { BusinessRuleError, NotFoundError, ValidationError } from '../../shared/errors/index.js';
+import {
+  buildPaginationMeta,
+  getPaginationWindow,
+  type PaginationMeta,
+} from '../../shared/pagination/index.js';
+import type { CreateOrderInput, OrderListQuery } from './orders.schemas.js';
+import { countOrders, findOrderById, findOrders } from './orders.repository.js';
 import { toPublicOrder, type PublicOrder } from './orders.types.js';
+
+export interface PaginatedOrders {
+  data: PublicOrder[];
+  meta: PaginationMeta;
+}
 
 export async function createManagedOrder(
   input: CreateOrderInput,
@@ -82,6 +93,43 @@ export async function createManagedOrder(
       include: { items: true },
     });
   });
+
+  return toPublicOrder(order);
+}
+
+export async function listManagedOrders(query: OrderListQuery): Promise<PaginatedOrders> {
+  const { skip, take } = getPaginationWindow(query);
+  const createdAt: Prisma.DateTimeFilter = {
+    ...(query.from === undefined ? {} : { gte: new Date(query.from) }),
+    ...(query.to === undefined ? {} : { lte: new Date(query.to) }),
+  };
+  const where: Prisma.OrderWhereInput = {
+    ...(query.status === undefined ? {} : { status: query.status }),
+    ...(query.customerId === undefined ? {} : { customerId: query.customerId }),
+    ...(Object.keys(createdAt).length === 0 ? {} : { createdAt }),
+  };
+  const orderBy: Prisma.OrderOrderByWithRelationInput[] = [
+    { createdAt: query.sortOrder },
+    { id: 'asc' },
+  ];
+
+  const [orders, total] = await Promise.all([
+    findOrders({ where, skip, take, orderBy }),
+    countOrders(where),
+  ]);
+
+  return {
+    data: orders.map(toPublicOrder),
+    meta: buildPaginationMeta(query.page, query.limit, total),
+  };
+}
+
+export async function getManagedOrder(id: string): Promise<PublicOrder> {
+  const order = await findOrderById(id);
+
+  if (order === null) {
+    throw new NotFoundError('Order not found', { orderId: id });
+  }
 
   return toPublicOrder(order);
 }
