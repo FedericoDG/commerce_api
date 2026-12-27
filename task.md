@@ -173,7 +173,7 @@
 
 ## Fase 6 — Clientes
 
-- [ ] **T-026 — CRUD permitido de clientes**
+- [x] **T-026 — CRUD permitido de clientes**
   - Implementar alta, listado, detalle y actualización.
   - No imponer unicidad de email.
   - No implementar eliminación física.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 25
+- Completadas: 26
 - En progreso: 0
 - Bloqueadas: 0
