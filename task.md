@@ -96,7 +96,7 @@
 
 ## Fase 3 — Autenticación y usuarios
 
-- [ ] **T-014 — Modelo y utilidades de contraseña**
+- [x] **T-014 — Modelo y utilidades de contraseña**
   - Implementar hash y verificación con Argon2id.
   - **Verificación:** tests de hash, verificación y que el texto original nunca se persiste.
 
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 13
+- Completadas: 14
 - En progreso: 0
 - Bloqueadas: 0

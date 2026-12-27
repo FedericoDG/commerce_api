@@ -1,8 +1,8 @@
-import argon2 from 'argon2';
 import jwt, { type SignOptions } from 'jsonwebtoken';
 import type { Prisma, User, UserRole } from '@prisma/client';
 import { getPrisma } from '../../src/config/database.js';
 import { getEnv } from '../../src/config/env.js';
+import { hashPassword } from '../../src/shared/security/password.js';
 
 export interface CreateTestUserOptions {
   email?: string;
@@ -17,7 +17,7 @@ let testUserSequence = 0;
 export async function createTestUser(options: CreateTestUserOptions = {}): Promise<User> {
   testUserSequence += 1;
   const password = options.password ?? 'TestPassword123!';
-  const passwordHash = await argon2.hash(password, { type: argon2.argon2id });
+  const passwordHash = await hashPassword(password);
 
   const data: Prisma.UserCreateInput = {
     email: (options.email ?? `test-user-${testUserSequence}@example.com`).toLowerCase(),
