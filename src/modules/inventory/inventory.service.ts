@@ -1,3 +1,4 @@
+import type { Prisma } from '@prisma/client';
 import { getPrisma } from '../../config/database.js';
 import { BusinessRuleError, NotFoundError } from '../../shared/errors/index.js';
 import {
@@ -8,10 +9,13 @@ import {
 } from '../../shared/pagination/index.js';
 import {
   countInventoryProducts,
+  countMovements,
   findInventoryProductById,
   findInventoryProducts,
+  findMovementById,
+  findMovements,
 } from './inventory.repository.js';
-import type { CreateMovementInput } from './inventory.schemas.js';
+import type { CreateMovementInput, MovementListQuery } from './inventory.schemas.js';
 import {
   toInventoryItem,
   toPublicInventoryMovement,
@@ -21,6 +25,11 @@ import {
 
 export interface PaginatedInventory {
   data: InventoryItem[];
+  meta: PaginationMeta;
+}
+
+export interface PaginatedMovements {
+  data: PublicInventoryMovement[];
   meta: PaginationMeta;
 }
 
@@ -103,6 +112,40 @@ export async function createManualMovement(
       },
     });
   });
+
+  return toPublicInventoryMovement(movement);
+}
+
+export async function listMovements(query: MovementListQuery): Promise<PaginatedMovements> {
+  const { skip, take } = getPaginationWindow(query);
+  const createdAt: Prisma.DateTimeFilter = {
+    ...(query.from === undefined ? {} : { gte: new Date(query.from) }),
+    ...(query.to === undefined ? {} : { lte: new Date(query.to) }),
+  };
+  const where: Prisma.InventoryMovementWhereInput = {
+    ...(query.productId === undefined ? {} : { productId: query.productId }),
+    ...(query.type === undefined ? {} : { type: query.type }),
+    ...(query.userId === undefined ? {} : { userId: query.userId }),
+    ...(Object.keys(createdAt).length === 0 ? {} : { createdAt }),
+  };
+
+  const [movements, total] = await Promise.all([
+    findMovements({ where, skip, take }),
+    countMovements(where),
+  ]);
+
+  return {
+    data: movements.map(toPublicInventoryMovement),
+    meta: buildPaginationMeta(query.page, query.limit, total),
+  };
+}
+
+export async function getMovementById(id: string): Promise<PublicInventoryMovement> {
+  const movement = await findMovementById(id);
+
+  if (movement === null) {
+    throw new NotFoundError('Inventory movement not found', { movementId: id });
+  }
 
   return toPublicInventoryMovement(movement);
 }

@@ -1,4 +1,4 @@
-import type { Category, Product } from '@prisma/client';
+import type { Category, InventoryMovement, Prisma, Product } from '@prisma/client';
 import { getPrisma } from '../../config/database.js';
 
 export type InventoryProductRecord = Product & { category: Pick<Category, 'id' | 'name'> };
@@ -26,4 +26,25 @@ export function findInventoryProductById(
     where: { id: productId },
     include: { category: { select: { id: true, name: true } } },
   });
+}
+
+export function findMovements(params: {
+  where: Prisma.InventoryMovementWhereInput;
+  skip: number;
+  take: number;
+}): Promise<InventoryMovement[]> {
+  return getPrisma().inventoryMovement.findMany({
+    where: params.where,
+    orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
+    skip: params.skip,
+    take: params.take,
+  });
+}
+
+export function countMovements(where: Prisma.InventoryMovementWhereInput): Promise<number> {
+  return getPrisma().inventoryMovement.count({ where });
+}
+
+export function findMovementById(id: string): Promise<InventoryMovement | null> {
+  return getPrisma().inventoryMovement.findUnique({ where: { id } });
 }

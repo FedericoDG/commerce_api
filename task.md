@@ -165,7 +165,7 @@
   - Proteger EXIT contra stock insuficiente y concurrencia.
   - **Verificación:** AC-011, AC-012 y AC-013.
 
-- [ ] **T-025 — Consulta de auditoría**
+- [x] **T-025 — Consulta de auditoría**
   - Implementar listado y detalle de movimientos.
   - Agregar filtros `productId`, `type`, `userId` (solo ADMIN), `from`, `to`, `page`, `limit`.
   - No implementar update/delete de movimientos.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 24
+- Completadas: 25
 - En progreso: 0
 - Bloqueadas: 0
