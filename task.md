@@ -74,7 +74,7 @@
 
 ## Fase 2 — Componentes compartidos
 
-- [ ] **T-010 — Errores tipados**
+- [x] **T-010 — Errores tipados**
   - Crear errores de validación, autenticación, autorización, not found, conflict y regla de negocio.
   - Mapearlos al contrato JSON de la SDD.
   - **Verificación:** tests unitarios de status, code y formato de error.
@@ -277,6 +277,7 @@ T-032 → T-033 → T-034 → T-035 → T-036 → T-037 → T-038 → T-039
 ## Definition of Done por tarea
 
 Una tarea solo puede marcarse `[x]` cuando:
+
 - [ ] El código/documentación está completo y alineado con la SDD y `plan.md`.
 - [ ] No se introdujo alcance no solicitado.
 - [ ] Los tests relevantes fueron agregados y ejecutados.
@@ -287,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 9
+- Completadas: 10
 - En progreso: 0
 - Bloqueadas: 0

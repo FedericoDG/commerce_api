@@ -1,26 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-
-interface HttpErrorLike {
-  statusCode: number;
-  code: string;
-  message: string;
-  details?: unknown;
-}
-
-function isHttpErrorLike(error: unknown): error is HttpErrorLike {
-  if (typeof error !== 'object' || error === null) {
-    return false;
-  }
-
-  const candidate = error as Record<string, unknown>;
-  return (
-    typeof candidate.statusCode === 'number' &&
-    candidate.statusCode >= 400 &&
-    candidate.statusCode <= 599 &&
-    typeof candidate.code === 'string' &&
-    typeof candidate.message === 'string'
-  );
-}
+import { AppError } from '../shared/errors/index.js';
 
 interface BodyParserSyntaxError extends SyntaxError {
   status?: number;
@@ -47,7 +26,7 @@ export function errorHandler(
     return;
   }
 
-  if (isHttpErrorLike(error)) {
+  if (error instanceof AppError) {
     response.status(error.statusCode).json({
       success: false,
       error: {
