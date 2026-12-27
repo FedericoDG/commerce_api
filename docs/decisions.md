@@ -49,3 +49,14 @@
 **Decision:** Runtime dependencies include Express 5, Zod 4, Helmet, CORS, `express-rate-limit`, `cookie-parser`, `jsonwebtoken`, `argon2`, `dotenv`, `swagger-ui-express` and `@prisma/client`. Development tooling includes TypeScript, ESLint, Prettier, `tsx`, Vitest, Supertest and Prisma CLI.
 
 **Rationale:** Covers authentication, validation, HTTP security, database access, API docs and tests defined in the SDD and `plan.md` without adding out-of-scope infrastructure (no Redis, queues, NestJS or frontend).
+
+## D-005 — Environment template file name: `env.example`
+
+**Decision:** The committed environment template is named `env.example` (without a leading dot) and users copy it to `.env`.
+
+**Rationale:** The Gentle Shell safety policy blocked writing to the sensitive path `.env.example`. The user explicitly approved using `env.example` instead. The contents are only fictitious placeholders and comments, with no real credentials or secrets.
+
+**Consequences:**
+
+- `env.example` documents all environment variables; `.env` remains gitignored.
+- Documentation and setup instructions reference `env.example` as the template source.

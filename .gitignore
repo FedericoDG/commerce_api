@@ -11,6 +11,8 @@ build/
 .env.*
 !.env.example
 
+# Note: the committed template is env.example (see docs/decisions.md D-005)
+
 # Tests and coverage
 coverage/
 .vitest/

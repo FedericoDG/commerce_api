@@ -43,8 +43,8 @@
   - Elegir y documentar Vitest o Jest.
   - **Verificación:** instalación reproducible y scripts de package.json válidos.
 
-- [ ] **T-005 — Configurar variables de entorno**
-  - Crear `.env.example`.
+- [x] **T-005 — Configurar variables de entorno**
+  - Crear `env.example` (decisión del usuario: sin punto inicial).
   - Implementar `src/config/env.ts` con Zod.
   - Validar `DATABASE_URL`, secretos JWT, expiraciones, moneda, CORS y rate limits.
   - **Verificación:** la app falla con mensaje claro ante variables inválidas y arranca con configuración válida.
@@ -287,6 +287,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 4
+- Completadas: 5
 - En progreso: 0
 - Bloqueadas: 0

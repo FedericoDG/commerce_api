@@ -27,8 +27,8 @@ Status: in progress; T-001 verified.
 | T-001 | S1,S4 | Review source documents; record decisions and doubts in `docs/source-review.md`                | inline | 5018d9c |
 | T-002 | S7    | Initialize Node.js project and Git; `.gitignore`, scripts, base structure                      | inline | 5018d9c |
 | T-003 | S3,S7 | Configure TypeScript strict, ESLint, Prettier; `typecheck`, `lint`, `format:check`             | inline | 740466f |
-| T-004 | S7    | Install runtime and dev dependencies; document Vitest or Jest                                  | inline | pending |
-| T-005 | S3,S7 | Environment configuration `.env.example` and `src/config/env.ts` with Zod                      | inline | pending |
+| T-004 | S7    | Install runtime and dev dependencies; document Vitest or Jest                                  | inline | 1ff204a |
+| T-005 | S3,S7 | Environment configuration `env.example` and `src/config/env.ts` with Zod                       | inline | pending |
 | T-006 | S7    | Dockerfile, `docker-compose.yml`, PostgreSQL volume and health checks                          | inline | pending |
 | T-007 | S7    | Prisma schema, enums, models, relations, indexes and first migration                           | inline | pending |
 | T-008 | S5,S7 | Minimal Express app, middlewares, health check, not-found and error handler                    | inline | pending |
@@ -63,6 +63,10 @@ Status: in progress; T-001 verified.
 | T-037 | S7    | Security review checklist                                                                      | inline | pending |
 | T-038 | S8    | Docker from-scratch verification; AC-026 and DoD                                               | inline | pending |
 | T-039 | S7    | Portfolio repository review (names, commits, README, no secrets)                               | inline | pending |
+
+## Decisions applied
+
+- **S14** (user decision, verbatim): "Crear env.example (sin punto)" — the committed environment template is `env.example` instead of `.env.example`; recorded as D-005 in `docs/decisions.md`.
 
 ## Log
 
