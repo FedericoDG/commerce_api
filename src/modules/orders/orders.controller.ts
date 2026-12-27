@@ -2,7 +2,12 @@ import type { Request, Response } from 'express';
 import { getAuthenticatedUser } from '../../middlewares/authenticate.js';
 import { getValidated } from '../../middlewares/validate.js';
 import type { CreateOrderInput, OrderListQuery } from './orders.schemas.js';
-import { createManagedOrder, getManagedOrder, listManagedOrders } from './orders.service.js';
+import {
+  confirmManagedOrder,
+  createManagedOrder,
+  getManagedOrder,
+  listManagedOrders,
+} from './orders.service.js';
 
 export async function createOrderController(request: Request, response: Response): Promise<void> {
   const body = getValidated<CreateOrderInput>(request).body;
@@ -35,5 +40,17 @@ export async function getOrderController(request: Request, response: Response): 
   }
 
   const order = await getManagedOrder(params.id);
+  response.status(200).json({ success: true, data: order });
+}
+
+export async function confirmOrderController(request: Request, response: Response): Promise<void> {
+  const params = getValidated<never, { id: string }>(request).params;
+
+  if (params === undefined) {
+    throw new Error('Confirm order params validation did not run');
+  }
+
+  const authenticatedUser = getAuthenticatedUser(request);
+  const order = await confirmManagedOrder(params.id, authenticatedUser.id);
   response.status(200).json({ success: true, data: order });
 }

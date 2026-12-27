@@ -194,7 +194,7 @@
   - Agregar filtros status, customerId, from, to, page, limit y sortOrder.
   - **Verificación:** filtros, paginación y permisos ADMIN/STAFF.
 
-- [ ] **T-029 — Confirmar pedido**
+- [x] **T-029 — Confirmar pedido**
   - Implementar `POST /orders/:id/confirm` solo ADMIN.
   - Descontar todos los ítems, generar ORDER_OUT y cambiar estado en una transacción.
   - Proteger contra stock insuficiente, productos inactivos, doble confirmación y concurrencia.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 28
+- Completadas: 29
 - En progreso: 0
 - Bloqueadas: 0

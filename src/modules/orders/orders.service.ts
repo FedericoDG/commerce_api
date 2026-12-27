@@ -133,3 +133,85 @@ export async function getManagedOrder(id: string): Promise<PublicOrder> {
 
   return toPublicOrder(order);
 }
+
+export async function confirmManagedOrder(orderId: string, userId: string): Promise<PublicOrder> {
+  const confirmedOrder = await getPrisma().$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "Order" WHERE id = CAST(${orderId} AS uuid) FOR UPDATE`;
+
+    const order = await tx.order.findUnique({
+      where: { id: orderId },
+      include: { items: true },
+    });
+
+    if (order === null) {
+      throw new NotFoundError('Order not found', { orderId });
+    }
+
+    if (order.status !== 'PENDING') {
+      throw new BusinessRuleError(
+        'Order cannot be confirmed from its current status',
+        { orderId, status: order.status },
+        'INVALID_ORDER_TRANSITION',
+      );
+    }
+
+    const sortedItems = [...order.items].sort((first, second) =>
+      first.productId.localeCompare(second.productId),
+    );
+
+    for (const item of sortedItems) {
+      const stockUpdate = await tx.product.updateMany({
+        where: {
+          id: item.productId,
+          stock: { gte: item.quantity },
+          isActive: true,
+        },
+        data: { stock: { decrement: item.quantity } },
+      });
+
+      if (stockUpdate.count === 0) {
+        const product = await tx.product.findUnique({ where: { id: item.productId } });
+
+        if (product === null || !product.isActive) {
+          throw new BusinessRuleError(
+            'Product is not active',
+            { productId: item.productId },
+            'PRODUCT_INACTIVE',
+          );
+        }
+
+        throw new BusinessRuleError(
+          'Insufficient stock for product',
+          { productId: item.productId, available: product.stock, requested: item.quantity },
+          'INSUFFICIENT_STOCK',
+        );
+      }
+
+      const productAfter = await tx.product.findUniqueOrThrow({
+        where: { id: item.productId },
+      });
+      const stockAfter = productAfter.stock;
+      const stockBefore = stockAfter + item.quantity;
+
+      await tx.inventoryMovement.create({
+        data: {
+          productId: item.productId,
+          userId,
+          orderId: order.id,
+          type: 'ORDER_OUT',
+          quantity: item.quantity,
+          stockBefore,
+          stockAfter,
+        },
+      });
+    }
+
+    return tx.order.update({
+      where: { id: order.id },
+      data: { status: 'CONFIRMED' },
+      include: { items: true },
+    });
+  });
+
+  return toPublicOrder(confirmedOrder);
+}
