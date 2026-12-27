@@ -111,7 +111,7 @@
   - Implementar `authenticate`.
   - **Verificación:** tokens inválidos/expirados reciben 401; usuario inactivo no accede.
 
-- [ ] **T-017 — Refresh token rotation**
+- [x] **T-017 — Refresh token rotation**
   - Generar refresh tokens aleatorios.
   - Persistir hashes, expiración, familyId y relación de reemplazo.
   - Implementar `POST /auth/refresh`.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 16
+- Completadas: 17
 - En progreso: 0
 - Bloqueadas: 0
