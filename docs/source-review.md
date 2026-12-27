@@ -6,6 +6,7 @@
 ## 1. Confirmed scope
 
 **In scope**
+
 - REST/JSON Commerce API with modular monolith architecture on Node.js LTS, TypeScript `strict: true`, Express, Prisma, PostgreSQL, Zod, JWT, OpenAPI and Docker Compose.
 - Single-store commerce: internal users with `ADMIN` / `STAFF` roles, catalog (categories, products), inventory with immutable audit trail, customers, and transactional orders.
 - Authentication: administrative registration, login, refresh rotation with reuse detection, logout, current user.
@@ -13,6 +14,7 @@
 - Reproducible delivery: migrations, seed, Docker Compose, Swagger UI, README in English, tests.
 
 **Out of scope (SDD §1.3, plan §2.1)**
+
 - Payment gateways, electronic invoicing, shipping/logistics, ERP integration, multi-tenancy, multiple branches/warehouses, persistent cart, admin frontend, email notifications, suppliers, coupons/promotions.
 - No Redis, MongoDB, MySQL, NestJS, queues, microservices or frontend in v1.0.
 - No feature outside the SDD; functional changes require a new SDD version (plan §12).
@@ -34,18 +36,19 @@
 
 All tables use UUID primary keys and UTC timestamps. Money uses `Decimal(12,2)` (not binary floating point).
 
-| Entity | Confirmed fields / notes |
-| --- | --- |
-| `User` | `id`, `name` (2-100), `email` unique lowercased, `passwordHash`, `role` enum ADMIN/STAFF, `isActive` default true, timestamps. |
-| `RefreshToken` | `id`, `userId` FK, `tokenHash`, `expiresAt`, `revokedAt` nullable, `createdAt`, plus `familyId` and `replacedByTokenId` (plan §3.2.4) to detect reuse and revoke the whole family. Only the hash is persisted. |
-| `Category` | `id`, normalized `name` (unique case-insensitive, trimmed), `description` optional max 500, `isActive` default true, timestamps. |
-| `Product` | `id`, `categoryId` FK, `sku` unique uppercase, `name`, `description` optional, `price` Decimal(12,2) > 0, `stock` integer default 0 non-negative, `isActive` default true, timestamps. Initial stock is never accepted in payloads. |
-| `Customer` | `id`, `name`, `email` (not unique), `phone` optional, timestamps. No authentication. |
-| `Order` | `id`, `customerId` FK, `userId` FK, `status` enum PENDING/CONFIRMED/COMPLETED/CANCELLED, `total` Decimal(12,2), `currency` ISO 4217 snapshot, timestamps. |
-| `OrderItem` | `id`, `orderId` FK, `productId` historical reference, snapshots `productSku` and `productName`, `quantity` > 0, `unitPrice` Decimal(12,2), `subtotal` Decimal(12,2). |
-| `InventoryMovement` | `id`, `productId` FK, `userId` FK, `orderId` nullable FK, `type` enum ENTRY/EXIT/ORDER_OUT/ORDER_RETURN, `quantity` > 0, `stockBefore`/`stockAfter` >= 0, `reason` optional, `createdAt`. Append-only; no update/delete endpoints. |
+| Entity              | Confirmed fields / notes                                                                                                                                                                                                            |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `User`              | `id`, `name` (2-100), `email` unique lowercased, `passwordHash`, `role` enum ADMIN/STAFF, `isActive` default true, timestamps.                                                                                                      |
+| `RefreshToken`      | `id`, `userId` FK, `tokenHash`, `expiresAt`, `revokedAt` nullable, `createdAt`, plus `familyId` and `replacedByTokenId` (plan §3.2.4) to detect reuse and revoke the whole family. Only the hash is persisted.                      |
+| `Category`          | `id`, normalized `name` (unique case-insensitive, trimmed), `description` optional max 500, `isActive` default true, timestamps.                                                                                                    |
+| `Product`           | `id`, `categoryId` FK, `sku` unique uppercase, `name`, `description` optional, `price` Decimal(12,2) > 0, `stock` integer default 0 non-negative, `isActive` default true, timestamps. Initial stock is never accepted in payloads. |
+| `Customer`          | `id`, `name`, `email` (not unique), `phone` optional, timestamps. No authentication.                                                                                                                                                |
+| `Order`             | `id`, `customerId` FK, `userId` FK, `status` enum PENDING/CONFIRMED/COMPLETED/CANCELLED, `total` Decimal(12,2), `currency` ISO 4217 snapshot, timestamps.                                                                           |
+| `OrderItem`         | `id`, `orderId` FK, `productId` historical reference, snapshots `productSku` and `productName`, `quantity` > 0, `unitPrice` Decimal(12,2), `subtotal` Decimal(12,2).                                                                |
+| `InventoryMovement` | `id`, `productId` FK, `userId` FK, `orderId` nullable FK, `type` enum ENTRY/EXIT/ORDER_OUT/ORDER_RETURN, `quantity` > 0, `stockBefore`/`stockAfter` >= 0, `reason` optional, `createdAt`. Append-only; no update/delete endpoints.  |
 
 **Confirmed modeling resolutions (plan §3.2)**
+
 1. `Product.stock` is a current counter updated only by the inventory service; stock update and `InventoryMovement` creation happen in the same transaction.
 2. `OrderItem` stores `productSku` and `productName` snapshots alongside `unitPrice` and `quantity`, preserving history if the catalog changes.
 3. Order has four states (`PENDING`, `CONFIRMED`, `COMPLETED`, `CANCELLED`). The SDD phrase "Definimos tres estados" is an editorial error, resolved by the plan.
@@ -56,6 +59,7 @@ All tables use UUID primary keys and UTC timestamps. Money uses `Decimal(12,2)` 
 8. Products are created with stock zero; initial stock enters via `POST /inventory/movements` with `ENTRY`.
 
 **Confirmed constraints and indexes (plan §3.3)**
+
 - Unique: `User.email`, normalized `Category.name` (resolved consistently in the database, e.g. normalized column or functional index, not only app-level check), `Product.sku`.
 - Indexes on relations and filters: `Product.categoryId`, `Order.customerId`, `Order.userId`, `Order.status`, `Order.createdAt`, `InventoryMovement.productId`, `InventoryMovement.userId`, `InventoryMovement.createdAt`.
 - Non-negativity constraints for stock and quantities where expressible in PostgreSQL.
@@ -73,6 +77,7 @@ All tables use UUID primary keys and UTC timestamps. Money uses `Decimal(12,2)` 
 - **RB-008 Consistency/concurrency:** stock-changing operations use DB transactions; stock exits protected against races via conditional updates or locks; failed transactions roll back completely; inventory movements and stock changes persist together.
 
 **Order lifecycle (SDD §5, plan §3.2.3)**
+
 - `PENDING -> CONFIRMED` (ADMIN), `PENDING -> CANCELLED` (ADMIN), `CONFIRMED -> COMPLETED` (ADMIN), `CONFIRMED -> CANCELLED` (ADMIN).
 - No transitions from `COMPLETED` or `CANCELLED`.
 - `PENDING` does not reserve stock; a pending order may fail confirmation for insufficient stock and the API must report it clearly (e.g. `INSUFFICIENT_STOCK`).
@@ -81,53 +86,55 @@ All tables use UUID primary keys and UTC timestamps. Money uses `Decimal(12,2)` 
 
 Base prefix: `/api/v1`. Authentication/authorization applied per route, not globally.
 
-| Method | Endpoint | Access |
-| --- | --- | --- |
-| POST | `/auth/register` | ADMIN |
-| POST | `/auth/login` | Public |
-| POST | `/auth/refresh` | Public + refresh token |
-| POST | `/auth/logout` | Authenticated |
-| GET | `/auth/me` | Authenticated |
-| POST | `/users` | ADMIN |
-| GET | `/users` | ADMIN |
-| GET | `/users/:id` | ADMIN |
-| PATCH | `/users/:id` | ADMIN |
-| PATCH | `/users/:id/status` | ADMIN |
-| POST | `/categories` | ADMIN |
-| GET | `/categories` | ADMIN / STAFF |
-| GET | `/categories/:id` | ADMIN / STAFF |
-| PATCH | `/categories/:id` | ADMIN |
-| PATCH | `/categories/:id/status` | ADMIN |
-| POST | `/products` | ADMIN |
-| GET | `/products` | ADMIN / STAFF |
-| GET | `/products/:id` | ADMIN / STAFF |
-| PATCH | `/products/:id` | ADMIN |
-| PATCH | `/products/:id/status` | ADMIN |
-| GET | `/inventory` | ADMIN / STAFF |
-| GET | `/inventory/:productId` | ADMIN / STAFF |
-| POST | `/inventory/movements` | ADMIN / STAFF |
-| GET | `/inventory/movements` | ADMIN / STAFF (see D-01) |
-| GET | `/inventory/movements/:id` | ADMIN / STAFF (see D-01) |
-| POST | `/customers` | ADMIN / STAFF |
-| GET | `/customers` | ADMIN / STAFF |
-| GET | `/customers/:id` | ADMIN / STAFF |
-| PATCH | `/customers/:id` | ADMIN / STAFF |
-| POST | `/orders` | ADMIN / STAFF |
-| GET | `/orders` | ADMIN / STAFF |
-| GET | `/orders/:id` | ADMIN / STAFF |
-| POST | `/orders/:id/confirm` | ADMIN |
-| POST | `/orders/:id/complete` | ADMIN |
-| POST | `/orders/:id/cancel` | ADMIN |
+| Method | Endpoint                   | Access                   |
+| ------ | -------------------------- | ------------------------ |
+| POST   | `/auth/register`           | ADMIN                    |
+| POST   | `/auth/login`              | Public                   |
+| POST   | `/auth/refresh`            | Public + refresh token   |
+| POST   | `/auth/logout`             | Authenticated            |
+| GET    | `/auth/me`                 | Authenticated            |
+| POST   | `/users`                   | ADMIN                    |
+| GET    | `/users`                   | ADMIN                    |
+| GET    | `/users/:id`               | ADMIN                    |
+| PATCH  | `/users/:id`               | ADMIN                    |
+| PATCH  | `/users/:id/status`        | ADMIN                    |
+| POST   | `/categories`              | ADMIN                    |
+| GET    | `/categories`              | ADMIN / STAFF            |
+| GET    | `/categories/:id`          | ADMIN / STAFF            |
+| PATCH  | `/categories/:id`          | ADMIN                    |
+| PATCH  | `/categories/:id/status`   | ADMIN                    |
+| POST   | `/products`                | ADMIN                    |
+| GET    | `/products`                | ADMIN / STAFF            |
+| GET    | `/products/:id`            | ADMIN / STAFF            |
+| PATCH  | `/products/:id`            | ADMIN                    |
+| PATCH  | `/products/:id/status`     | ADMIN                    |
+| GET    | `/inventory`               | ADMIN / STAFF            |
+| GET    | `/inventory/:productId`    | ADMIN / STAFF            |
+| POST   | `/inventory/movements`     | ADMIN / STAFF            |
+| GET    | `/inventory/movements`     | ADMIN / STAFF (see D-01) |
+| GET    | `/inventory/movements/:id` | ADMIN / STAFF (see D-01) |
+| POST   | `/customers`               | ADMIN / STAFF            |
+| GET    | `/customers`               | ADMIN / STAFF            |
+| GET    | `/customers/:id`           | ADMIN / STAFF            |
+| PATCH  | `/customers/:id`           | ADMIN / STAFF            |
+| POST   | `/orders`                  | ADMIN / STAFF            |
+| GET    | `/orders`                  | ADMIN / STAFF            |
+| GET    | `/orders/:id`              | ADMIN / STAFF            |
+| POST   | `/orders/:id/confirm`      | ADMIN                    |
+| POST   | `/orders/:id/complete`     | ADMIN                    |
+| POST   | `/orders/:id/cancel`       | ADMIN                    |
 
 **No endpoints** for physical deletion of users, categories, products or customers; no update/delete for inventory movements; no general edit of orders after creation.
 
 **Query parameters confirmed**
+
 - `GET /products`: `page` (default 1), `limit` (default 20, max 100), `search` (name or SKU), `categoryId`, `isActive`, `sortBy` (`name`, `price`, `createdAt`), `sortOrder` (`asc`/`desc`).
 - `GET /inventory/movements`: `productId`, `type`, `userId` (ADMIN only), `from`, `to`, `page`, `limit`.
 - `GET /orders`: `status`, `customerId`, `from`, `to`, `page`, `limit`, `sortOrder`.
 - Shared pagination: `page` default 1, `limit` default 20, max 100; only declared sort fields allowed.
 
 **Payload validation highlights (SDD §7)**
+
 - General: valid UUID, valid email, trimmed strings with length limits, positive integer quantities, positive Decimal price with max 2 decimals, `page >= 1`, `limit` 1-100, ISO 8601 dates, allowed sort fields/enums. Unknown write-body fields rejected.
 - Register: `name` 2-100, valid email lowercased, `password` min 12 chars, no client-chosen role. Example: `{"name":"John Smith","email":"john@example.com","password":"SecurePassword123"}`.
 - Product: `sku` 3-50, `name` 2-150, `description` max 2000, existing active category, `price > 0`, no stock field. Example price `"89.90"`.
@@ -146,34 +153,34 @@ Base prefix: `/api/v1`. Authentication/authorization applied per route, not glob
 
 ## 7. Confirmed acceptance criteria (SDD §10)
 
-| ID | Criterion | Expected result |
-| --- | --- | --- |
-| AC-001 | User registration | User created successfully |
-| AC-002 | Duplicate email | Rejected with 409 |
-| AC-003 | Valid login | Returns tokens |
-| AC-004 | Invalid login | Does not reveal whether the email exists |
-| AC-005 | Inactive user | Cannot authenticate |
-| AC-006 | Revoked refresh token | Renewal rejected |
-| AC-007 | STAFF creates product | Access denied |
-| AC-008 | ADMIN creates product | Product created |
-| AC-009 | Duplicate SKU | Rejected |
-| AC-010 | Inactive product in order | Confirmation rejected |
-| AC-011 | Initial stock | Registered via ENTRY |
-| AC-012 | Exit above stock | Operation rejected |
-| AC-013 | Manual movement | Stock and history updated together |
-| AC-014 | Order without items | Rejected |
-| AC-015 | Client-manipulated price | Field rejected |
-| AC-016 | Order created | Status PENDING |
-| AC-017 | Order confirmed | Stock deducted |
-| AC-018 | Insufficient stock | No partial deduction |
-| AC-019 | Duplicate confirmation | Operation rejected |
-| AC-020 | Confirmed order cancelled | Stock returned once |
-| AC-021 | Completed order | Cancellation not allowed |
-| AC-022 | Two concurrent orders | No negative stock |
-| AC-023 | Transaction error | No partial changes remain |
-| AC-024 | STAFF user | Cannot administer users |
-| AC-025 | Documentation | Swagger allows exploring endpoints |
-| AC-026 | Docker Compose | System runnable from scratch |
+| ID     | Criterion                 | Expected result                          |
+| ------ | ------------------------- | ---------------------------------------- |
+| AC-001 | User registration         | User created successfully                |
+| AC-002 | Duplicate email           | Rejected with 409                        |
+| AC-003 | Valid login               | Returns tokens                           |
+| AC-004 | Invalid login             | Does not reveal whether the email exists |
+| AC-005 | Inactive user             | Cannot authenticate                      |
+| AC-006 | Revoked refresh token     | Renewal rejected                         |
+| AC-007 | STAFF creates product     | Access denied                            |
+| AC-008 | ADMIN creates product     | Product created                          |
+| AC-009 | Duplicate SKU             | Rejected                                 |
+| AC-010 | Inactive product in order | Confirmation rejected                    |
+| AC-011 | Initial stock             | Registered via ENTRY                     |
+| AC-012 | Exit above stock          | Operation rejected                       |
+| AC-013 | Manual movement           | Stock and history updated together       |
+| AC-014 | Order without items       | Rejected                                 |
+| AC-015 | Client-manipulated price  | Field rejected                           |
+| AC-016 | Order created             | Status PENDING                           |
+| AC-017 | Order confirmed           | Stock deducted                           |
+| AC-018 | Insufficient stock        | No partial deduction                     |
+| AC-019 | Duplicate confirmation    | Operation rejected                       |
+| AC-020 | Confirmed order cancelled | Stock returned once                      |
+| AC-021 | Completed order           | Cancellation not allowed                 |
+| AC-022 | Two concurrent orders     | No negative stock                        |
+| AC-023 | Transaction error         | No partial changes remain                |
+| AC-024 | STAFF user                | Cannot administer users                  |
+| AC-025 | Documentation             | Swagger allows exploring endpoints       |
+| AC-026 | Docker Compose            | System runnable from scratch             |
 
 ## 8. Resolved ambiguities (recorded, SDD unchanged)
 

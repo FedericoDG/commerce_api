@@ -24,12 +24,12 @@
   - Registrar dudas sin resolver; no cambiar la SDD silenciosamente.
   - **Verificación:** lista de decisiones confirmadas y dudas documentadas.
 
-- [ ] **T-002 — Inicializar repositorio**
+- [x] **T-002 — Inicializar repositorio**
   - Crear proyecto Node.js y Git.
   - Configurar `.gitignore`, scripts iniciales y estructura base.
   - **Verificación:** `npm install` y primer commit sin artefactos ni secretos.
 
-- [ ] **T-003 — Configurar TypeScript y calidad**
+- [x] **T-003 — Configurar TypeScript y calidad**
   - Configurar TypeScript con `strict: true`.
   - Configurar ESLint y Prettier.
   - Agregar scripts `typecheck`, `lint` y `format:check`.
@@ -287,6 +287,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 1
+- Completadas: 3
 - En progreso: 0
 - Bloqueadas: 0
