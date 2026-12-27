@@ -123,7 +123,7 @@
   - Revocar refresh token correspondiente.
   - **Verificación:** logout invalida renovación y `/me` requiere autenticación.
 
-- [ ] **T-019 — Autorización por roles**
+- [x] **T-019 — Autorización por roles**
   - Implementar `authorize` con roles ADMIN/STAFF.
   - No confiar en roles del cliente.
   - **Verificación:** pruebas positivas y negativas de la matriz de permisos.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 18
+- Completadas: 19
 - En progreso: 0
 - Bloqueadas: 0
