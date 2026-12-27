@@ -1,25 +1,35 @@
-import { createServer } from 'node:http';
+import { createApp } from './app.js';
+import { disconnectDatabase } from './config/database.js';
+import { getEnv } from './config/env.js';
 
-// Bootstrap server used by the Docker Compose API service; replaced by the full
-// Express application in T-008.
-const port = Number(process.env.PORT ?? 3000);
+function start(): void {
+  const env = getEnv();
+  const app = createApp();
 
-const server = createServer((request, response) => {
-  if (request.url === '/health') {
-    response.writeHead(200, { 'content-type': 'application/json' });
-    response.end(JSON.stringify({ success: true, data: { status: 'ok' } }));
-    return;
-  }
+  const server = app.listen(env.PORT, () => {
+    console.log(`Commerce API listening on port ${env.PORT}`);
+  });
 
-  response.writeHead(404, { 'content-type': 'application/json' });
-  response.end(
-    JSON.stringify({
-      success: false,
-      error: { code: 'NOT_FOUND', message: 'Route not found' },
-    }),
-  );
-});
+  const shutdown = (signal: string): void => {
+    console.log(`Received ${signal}, shutting down`);
+    server.close(() => {
+      void disconnectDatabase().finally(() => {
+        process.exit(0);
+      });
+    });
+  };
 
-server.listen(port, '0.0.0.0', () => {
-  console.log(`Commerce API listening on port ${port}`);
-});
+  process.on('SIGINT', () => {
+    shutdown('SIGINT');
+  });
+  process.on('SIGTERM', () => {
+    shutdown('SIGTERM');
+  });
+}
+
+try {
+  start();
+} catch (error) {
+  console.error(error instanceof Error ? error.message : 'Failed to start server');
+  process.exit(1);
+}

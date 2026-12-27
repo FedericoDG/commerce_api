@@ -111,7 +111,7 @@ let cachedEnv: Env | null = null;
 
 export function getEnv(): Env {
   if (cachedEnv === null) {
-    loadDotenv();
+    loadDotenv({ quiet: true });
     cachedEnv = parseEnv(process.env);
   }
 

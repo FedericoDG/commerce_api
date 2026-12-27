@@ -61,7 +61,7 @@
   - Configurar UUIDs, relaciones, índices y restricciones.
   - **Verificación:** migración aplicada sobre una base vacía y Prisma Client generado.
 
-- [ ] **T-008 — Aplicación Express mínima**
+- [x] **T-008 — Aplicación Express mínima**
   - Crear `app.ts` y `server.ts`.
   - Agregar parser JSON, Helmet, CORS, límite de body, not-found y error handler.
   - Crear health check.
@@ -287,6 +287,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 7
+- Completadas: 8
 - En progreso: 0
 - Bloqueadas: 0

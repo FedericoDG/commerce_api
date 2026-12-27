@@ -1,0 +1,58 @@
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import express, { type Express } from 'express';
+import helmet from 'helmet';
+import { getEnv } from './config/env.js';
+import { checkDatabaseConnection } from './config/database.js';
+import { errorHandler } from './middlewares/error-handler.js';
+import { notFoundHandler } from './middlewares/not-found.js';
+
+const JSON_BODY_LIMIT = '100kb';
+
+export function createApp(): Express {
+  const env = getEnv();
+  const app = express();
+
+  app.disable('x-powered-by');
+  app.use(helmet());
+  app.use(
+    cors({
+      origin: env.CORS_ORIGIN.includes('*') ? '*' : env.CORS_ORIGIN,
+      credentials: !env.CORS_ORIGIN.includes('*'),
+    }),
+  );
+  app.use(cookieParser());
+  app.use(express.json({ limit: JSON_BODY_LIMIT }));
+
+  app.get('/health', (_request, response) => {
+    response.status(200).json({
+      success: true,
+      data: { status: 'ok' },
+    });
+  });
+
+  app.get('/health/ready', async (_request, response) => {
+    const databaseReady = await checkDatabaseConnection();
+
+    if (!databaseReady) {
+      response.status(503).json({
+        success: false,
+        error: {
+          code: 'DATABASE_UNAVAILABLE',
+          message: 'Database connection is not available',
+        },
+      });
+      return;
+    }
+
+    response.status(200).json({
+      success: true,
+      data: { status: 'ready' },
+    });
+  });
+
+  app.use(notFoundHandler);
+  app.use(errorHandler);
+
+  return app;
+}
