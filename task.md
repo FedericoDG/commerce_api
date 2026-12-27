@@ -128,7 +128,7 @@
   - No confiar en roles del cliente.
   - **Verificación:** pruebas positivas y negativas de la matriz de permisos.
 
-- [ ] **T-020 — Administración de usuarios**
+- [x] **T-020 — Administración de usuarios**
   - Implementar `POST /users`, `GET /users`, `GET /users/:id`, `PATCH /users/:id` y `PATCH /users/:id/status`.
   - Impedir eliminar físicamente usuarios.
   - Impedir desactivar al último ADMIN activo, incluso ante concurrencia.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 19
+- Completadas: 20
 - En progreso: 0
 - Bloqueadas: 0
