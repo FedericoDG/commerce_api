@@ -67,7 +67,7 @@
   - Crear health check.
   - **Verificación:** endpoint de salud responde y errores mantienen el envelope acordado.
 
-- [ ] **T-009 — Infraestructura de tests**
+- [x] **T-009 — Infraestructura de tests**
   - Configurar entorno de tests y PostgreSQL aislado.
   - Crear helpers para limpiar DB, crear usuarios y obtener tokens de test.
   - **Verificación:** test de integración de humo conecta y limpia la base correctamente.
@@ -287,6 +287,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 8
+- Completadas: 9
 - En progreso: 0
 - Bloqueadas: 0

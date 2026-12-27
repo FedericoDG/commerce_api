@@ -60,3 +60,15 @@
 
 - `env.example` documents all environment variables; `.env` remains gitignored.
 - Documentation and setup instructions reference `env.example` as the template source.
+
+## D-006 — Isolated PostgreSQL test database
+
+**Decision:** Integration tests run against a dedicated database (`commerce_api_test` by default) resolved from `TEST_DATABASE_URL`. `tests/setup/global-setup.ts` creates the database when missing and resets it with `prisma migrate reset --force --skip-seed --skip-generate`; `tests/setup/setup-env.ts` provides test environment defaults. Helpers live in `tests/helpers/database.ts` (`resetDatabase`) and `tests/helpers/auth.ts` (`createTestUser`, `getTestAccessToken`).
+
+**Rationale:** `plan.md` §9 requires an isolated database migrated from scratch and reset deterministically. The setup rejects database names that do not end with `_test` to prevent touching development data.
+
+**Consequences:**
+
+- `npm test` requires a reachable PostgreSQL instance (the Compose `db` service); pass `TEST_DATABASE_URL` when the host port differs, e.g. `POSTGRES_PORT=55432`.
+- Test files run sequentially (`fileParallelism: false`) because they share the single test database.
+- Test access tokens use claims `sub` (user id) and `role`.
