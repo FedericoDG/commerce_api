@@ -136,7 +136,7 @@
 
 ## Fase 4 — Categorías y productos
 
-- [ ] **T-021 — Categorías**
+- [x] **T-021 — Categorías**
   - Implementar schemas, service, repository, controller y routes.
   - Crear, listar, consultar, actualizar y desactivar categorías.
   - Normalizar nombre y garantizar unicidad case-insensitive.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 20
+- Completadas: 21
 - En progreso: 0
 - Bloqueadas: 0

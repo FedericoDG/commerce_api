@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import { getEnv } from './config/env.js';
 import { checkDatabaseConnection } from './config/database.js';
 import { authRouter } from './modules/auth/auth.routes.js';
+import { categoriesRouter } from './modules/categories/categories.routes.js';
 import { usersRouter } from './modules/users/users.routes.js';
 import { errorHandler } from './middlewares/error-handler.js';
 import { notFoundHandler } from './middlewares/not-found.js';
@@ -29,6 +30,7 @@ export function createApp(): Express {
   app.use('/api/v1/auth', createAuthRateLimiter());
   app.use('/api/v1/auth', authRouter);
   app.use('/api/v1/users', usersRouter);
+  app.use('/api/v1/categories', categoriesRouter);
 
   app.get('/health', (_request, response) => {
     response.status(200).json({
