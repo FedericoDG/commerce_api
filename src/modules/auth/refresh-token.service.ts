@@ -44,6 +44,15 @@ export async function issueRefreshToken(
   return { token, ttlDays: env.REFRESH_TOKEN_TTL_DAYS };
 }
 
+export async function revokeRefreshToken(rawToken: string, userId: string): Promise<void> {
+  const tokenHash = hashRefreshToken(rawToken);
+
+  await getPrisma().refreshToken.updateMany({
+    where: { tokenHash, userId, revokedAt: null },
+    data: { revokedAt: new Date() },
+  });
+}
+
 async function revokeFamily(familyId: string): Promise<void> {
   await getPrisma().refreshToken.updateMany({
     where: { familyId, revokedAt: null },

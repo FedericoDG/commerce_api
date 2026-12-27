@@ -118,7 +118,7 @@
   - Detectar reutilización y revocar la familia completa.
   - **Verificación:** AC-006 y pruebas de rotación/reuso.
 
-- [ ] **T-018 — Logout y usuario actual**
+- [x] **T-018 — Logout y usuario actual**
   - Implementar `POST /auth/logout` y `GET /auth/me`.
   - Revocar refresh token correspondiente.
   - **Verificación:** logout invalida renovación y `/me` requiere autenticación.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 17
+- Completadas: 18
 - En progreso: 0
 - Bloqueadas: 0
