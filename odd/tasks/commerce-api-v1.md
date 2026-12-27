@@ -24,9 +24,9 @@ Status: in progress; T-001 verified.
 
 | ID    | Spec  | Task                                                                                           | Route  | Commit  |
 | ----- | ----- | ---------------------------------------------------------------------------------------------- | ------ | ------- |
-| T-001 | S1,S4 | Review source documents; record decisions and doubts in `docs/source-review.md`                | inline | pending |
+| T-001 | S1,S4 | Review source documents; record decisions and doubts in `docs/source-review.md`                | inline | 5018d9c |
 | T-002 | S7    | Initialize Node.js project and Git; `.gitignore`, scripts, base structure                      | inline | 5018d9c |
-| T-003 | S3,S7 | Configure TypeScript strict, ESLint, Prettier; `typecheck`, `lint`, `format:check`             | inline | pending |
+| T-003 | S3,S7 | Configure TypeScript strict, ESLint, Prettier; `typecheck`, `lint`, `format:check`             | inline | 740466f |
 | T-004 | S7    | Install runtime and dev dependencies; document Vitest or Jest                                  | inline | pending |
 | T-005 | S3,S7 | Environment configuration `.env.example` and `src/config/env.ts` with Zod                      | inline | pending |
 | T-006 | S7    | Dockerfile, `docker-compose.yml`, PostgreSQL volume and health checks                          | inline | pending |
@@ -70,3 +70,5 @@ Status: in progress; T-001 verified.
 - **L2** — T-001 completed: SDD v1.0, `plan.md` and `task.md` read in full; confirmed decisions and doubts D-01..D-15 recorded in `docs/source-review.md` (English); `task.md` T-001 marked `[x]` and counter updated to 1/39.
 - **L3** — User answers: D-01 audit access: "Lo que vos recomiendes, que te parezca más lógico. Pero hagas lo que hagas, corrige la especificación así esa contradicción desaparece." → chose ADMIN/STAFF list/detail with `userId` filter ADMIN-only (SDD §6.5) and corrected SDD §2. D-02: "Cookie HttpOnly (recomendado)". D-03: "Register crea STAFF; /users acepta role". D-04: "Env vars SEED_ADMIN_EMAIL/PASSWORD".
 - **L4** — T-002 completed: `package.json` (ESM, build/start/dev scripts), `.gitignore`, base directory structure; `npm install` succeeded with `package-lock.json`; Git initialized on branch `feat/commerce-api-v1`; first commit `5018d9c` "chore: initialize commerce-api project" without artifacts or secrets; `task.md` T-002 marked `[x]` (2/39).
+- **L5** — T-003 completed: `tsconfig.json` (strict, NodeNext, noEmit), `tsconfig.build.json`, `eslint.config.js` (typescript-eslint recommendedTypeChecked + prettier), `.prettierrc.json`, `.prettierignore`; scripts `typecheck`, `lint`, `format`, `format:check`; all three verified on the empty project (exit 0); commit `740466f`.
+- **L6** — T-004 completed: installed Express 5.3, Zod 4.6, Helmet 9, CORS 2.8, express-rate-limit 8.7, cookie-parser, jsonwebtoken 9, argon2 0.45, dotenv, swagger-ui-express, Prisma 6.19.3 (CLI + client); dev deps Vitest 5.1.2, Supertest 7.3, tsx, types; `allowScripts` approvals and `@scarf/scarf` denial recorded in `package.json`; test runner choice documented in `docs/decisions.md`; added `test`, `test:watch`, `prisma:generate`, `prisma:migrate`, `prisma:deploy` scripts; `npm ci` reproducible install verified, dependency imports verified (Prisma client generation pending T-007), argon2id hash verified; typecheck/lint/format:check pass; `npm audit --omit=dev` clean (dev-only Prisma CLI advisories documented).

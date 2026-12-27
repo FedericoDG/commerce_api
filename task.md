@@ -37,7 +37,7 @@
 
 ## Fase 1 — Infraestructura y base
 
-- [ ] **T-004 — Instalar dependencias**
+- [x] **T-004 — Instalar dependencias**
   - Instalar Express, Prisma, Zod, Helmet, CORS y librerías necesarias.
   - Instalar herramientas de desarrollo, tests y Supertest.
   - Elegir y documentar Vitest o Jest.
@@ -287,6 +287,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 3
+- Completadas: 4
 - En progreso: 0
 - Bloqueadas: 0
