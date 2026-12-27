@@ -49,7 +49,7 @@
   - Validar `DATABASE_URL`, secretos JWT, expiraciones, moneda, CORS y rate limits.
   - **Verificación:** la app falla con mensaje claro ante variables inválidas y arranca con configuración válida.
 
-- [ ] **T-006 — Docker Compose y PostgreSQL**
+- [x] **T-006 — Docker Compose y PostgreSQL**
   - Crear Dockerfile y `docker-compose.yml`.
   - Configurar servicio PostgreSQL, volumen y health check.
   - Configurar servicio API y dependencia saludable de DB.
@@ -287,6 +287,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 5
+- Completadas: 6
 - En progreso: 0
 - Bloqueadas: 0
