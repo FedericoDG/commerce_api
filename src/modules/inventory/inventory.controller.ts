@@ -1,7 +1,13 @@
 import type { Request, Response } from 'express';
+import { getAuthenticatedUser } from '../../middlewares/authenticate.js';
 import { getValidated } from '../../middlewares/validate.js';
 import type { PaginationQuery } from '../../shared/pagination/index.js';
-import { getInventoryByProductId, listInventory } from './inventory.service.js';
+import type { CreateMovementInput } from './inventory.schemas.js';
+import {
+  createManualMovement,
+  getInventoryByProductId,
+  listInventory,
+} from './inventory.service.js';
 
 export async function listInventoryController(request: Request, response: Response): Promise<void> {
   const query = getValidated<never, never, PaginationQuery>(request).query;
@@ -23,4 +29,19 @@ export async function getInventoryController(request: Request, response: Respons
 
   const item = await getInventoryByProductId(params.productId);
   response.status(200).json({ success: true, data: item });
+}
+
+export async function createMovementController(
+  request: Request,
+  response: Response,
+): Promise<void> {
+  const body = getValidated<CreateMovementInput>(request).body;
+
+  if (body === undefined) {
+    throw new Error('Create movement body validation did not run');
+  }
+
+  const authenticatedUser = getAuthenticatedUser(request);
+  const movement = await createManualMovement(body, authenticatedUser.id);
+  response.status(201).json({ success: true, data: movement });
 }

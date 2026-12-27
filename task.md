@@ -158,7 +158,7 @@
   - Respetar permisos ADMIN/STAFF.
   - **Verificación:** respuestas correctas para producto existente/inexistente.
 
-- [ ] **T-024 — Movimientos manuales**
+- [x] **T-024 — Movimientos manuales**
   - Implementar `POST /inventory/movements` para ENTRY y EXIT únicamente.
   - Exigir reason para ENTRY/EXIT.
   - Actualizar stock y crear movimiento dentro de la misma transacción.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 23
+- Completadas: 24
 - En progreso: 0
 - Bloqueadas: 0
