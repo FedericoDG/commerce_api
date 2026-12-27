@@ -1,0 +1,71 @@
+# Commerce API v1.0 — Implementation
+
+Source specification: `commerce-api-sdd-v1.0.md` (SDD v1.0) and `plan.md` (Technical Plan v1.0.0). Task breakdown: `task.md` (39 tasks).
+Scope: REST/JSON commerce backend (auth, users, categories, products, inventory, customers, orders) on Node.js/TypeScript/Express/Prisma/PostgreSQL, with Docker, Swagger and tests; no frontend.
+Status: in progress; T-001 verified.
+
+## Specs
+
+- **S1** — User instruction (verbatim): "En esta carpeta tengo tres archivos markdown: commerce-api-sdd-v1.0.md (la especificación), plan.md y task.md. Quiero que los leas y comiences con "T-001". Todo debe estar hecho en inglés, los comentarios, el nombre de las variables, etc. Conmigo comunícate en español, pero lo referido al código hazlo en inglés. Lee los archivos antes de todo. Si tienes dudas me preguntas."
+- **S2** — "No agregar features fuera de la SDD. Si una decisión de implementación exige cambiar comportamiento funcional, detenerse y proponer una nueva versión de la SDD antes de codificarla." (plan §12)
+- **S3** — "Usar TypeScript strict y mantener el alcance de la SDD v1.0." (task.md)
+- **S4** — "No inventar requisitos. Si aparece una contradicción con la SDD, detenerse y documentarla." (task.md)
+- **S5** — "Las reglas de negocio deberán utilizar códigos de error estables, independientes del texto del mensaje." (SDD §8); error envelope example code `"INSUFFICIENT_STOCK"`, message `"Insufficient stock for product"`.
+- **S6** — "No incluir secretos reales en archivos, commits, logs ni ejemplos." (task.md)
+- **S7** — "Cada tarea debe terminar con cambios compilables y pruebas relevantes." and each task may be marked `[x]` only after its verification commands run (task.md).
+- **S8** — All 26 acceptance criteria AC-001..AC-026 (SDD §10) must have reproducible test evidence; the complete reviewed list is in `docs/source-review.md` §7.
+- **S9** — All business rules RB-001..RB-008 and confirmed HTTP contract/envelopes are recorded in `docs/source-review.md` §§4-6; decisions and proposed defaults are recorded in §9-§10.
+- **S10** — Audit access (user decision, verbatim): "Lo que vos recomiendes, que te parezca más lógico. Pero hagas lo que hagas, corrige la especificación así esa contradicción desaparece." Applied: ADMIN/STAFF may list and view inventory movements, `userId` filter ADMIN only; SDD §2 corrected to match §6.5.
+- **S11** — Refresh token transport (user decision, verbatim): "Cookie HttpOnly (recomendado)".
+- **S12** — Registration/role decision (user decision, verbatim): "Register crea STAFF; /users acepta role".
+- **S13** — Seed admin decision (user decision, verbatim): "Env vars SEED_ADMIN_EMAIL/PASSWORD".
+
+## Tasks
+
+| ID | Spec | Task | Route | Commit |
+| --- | --- | --- | --- | --- |
+| T-001 | S1,S4 | Review source documents; record decisions and doubts in `docs/source-review.md` | inline | pending |
+| T-002 | S7 | Initialize Node.js project and Git; `.gitignore`, scripts, base structure | inline | pending |
+| T-003 | S3,S7 | Configure TypeScript strict, ESLint, Prettier; `typecheck`, `lint`, `format:check` | inline | pending |
+| T-004 | S7 | Install runtime and dev dependencies; document Vitest or Jest | inline | pending |
+| T-005 | S3,S7 | Environment configuration `.env.example` and `src/config/env.ts` with Zod | inline | pending |
+| T-006 | S7 | Dockerfile, `docker-compose.yml`, PostgreSQL volume and health checks | inline | pending |
+| T-007 | S7 | Prisma schema, enums, models, relations, indexes and first migration | inline | pending |
+| T-008 | S5,S7 | Minimal Express app, middlewares, health check, not-found and error handler | inline | pending |
+| T-009 | S7 | Test infrastructure with isolated PostgreSQL and helpers | inline | pending |
+| T-010 | S5,S7 | Typed application errors mapped to SDD JSON error contract | inline | pending |
+| T-011 | S3,S7 | Reusable Zod validation middleware rejecting unknown write fields | inline | pending |
+| T-012 | S7 | Shared pagination and filter parsing with max 100 and sort whitelist | inline | pending |
+| T-013 | S7 | Common HTTP security: CORS, Helmet, body limit, auth rate limit, no prod stack traces | inline | pending |
+| T-014 | S7 | Password hashing and verification with Argon2id | inline | pending |
+| T-015 | S5,S8 | Administrative register (ADMIN only) and public login; AC-001..AC-005 | inline | pending |
+| T-016 | S7 | Access token signing/verification and `authenticate` middleware | inline | pending |
+| T-017 | S7,S8 | Refresh token rotation, hashes, expiry, family and reuse detection; AC-006 | inline | pending |
+| T-018 | S7 | Logout and `GET /auth/me` | inline | pending |
+| T-019 | S7 | Role authorization middleware ADMIN/STAFF | inline | pending |
+| T-020 | S7,S8 | User administration endpoints; prevent last active ADMIN deactivation; AC-024, RB-001 | inline | pending |
+| T-021 | S7 | Categories CRUD/deactivation, case-insensitive uniqueness, inactive category rule | inline | pending |
+| T-022 | S8 | Products CRUD/deactivation, SKU normalization, filters, pagination, stock zero; AC-007..AC-010 | inline | pending |
+| T-023 | S7 | Inventory queries `GET /inventory` and `GET /inventory/:productId` | inline | pending |
+| T-024 | S7,S8 | Manual inventory movements ENTRY/EXIT with reason and atomic stock update; AC-011..AC-013 | inline | pending |
+| T-025 | S7 | Movement audit listing/detail with filters and immutability | inline | pending |
+| T-026 | S7 | Customer create/list/detail/update with non-unique email, no delete | inline | pending |
+| T-027 | S7,S8 | Create order PENDING with snapshots and backend-calculated amounts; AC-014..AC-016 | inline | pending |
+| T-028 | S7 | List/detail orders with filters, pagination and sortOrder | inline | pending |
+| T-029 | S7,S8 | Confirm order transactionally with ORDER_OUT movements; AC-017..AC-019, AC-022, AC-023 | inline | pending |
+| T-030 | S7 | Complete order CONFIRMED -> COMPLETED without stock change | inline | pending |
+| T-031 | S7,S8 | Cancel order PENDING/CONFIRMED with ORDER_RETURN for confirmed; AC-020, AC-021 | inline | pending |
+| T-032 | S7,S8 | OpenAPI documentation and Swagger UI; AC-025 | inline | pending |
+| T-033 | S7 | Reproducible development seed with secure ADMIN | inline | pending |
+| T-034 | S7 | README in English with setup, env, Docker, migrations, seed, tests, Swagger | inline | pending |
+| T-035 | S8 | Acceptance matrix mapping AC-001..AC-026 to tests | inline | pending |
+| T-036 | S8 | Concurrency and atomicity tests; AC-018, AC-022, AC-023 | inline | pending |
+| T-037 | S7 | Security review checklist | inline | pending |
+| T-038 | S8 | Docker from-scratch verification; AC-026 and DoD | inline | pending |
+| T-039 | S7 | Portfolio repository review (names, commits, README, no secrets) | inline | pending |
+
+## Log
+
+- **L1** — User request (verbatim): "En esta carpeta tengo tres archivos markdown: commerce-api-sdd-v1.0.md (la especificación), plan.md y task.md. Quiero que los leas y comiences con "T-001". Todo debe estar hecho en inglés, los comentarios, el nombre de las variables, etc. Conmigo comunícate en español, pero lo referido al código hazlo en inglés. Lee los archivos antes de todo. Si tienes dudas me preguntas."
+- **L2** — T-001 completed: SDD v1.0, `plan.md` and `task.md` read in full; confirmed decisions and doubts D-01..D-15 recorded in `docs/source-review.md` (English); `task.md` T-001 marked `[x]` and counter updated to 1/39.
+- **L3** — User answers: D-01 audit access: "Lo que vos recomiendes, que te parezca más lógico. Pero hagas lo que hagas, corrige la especificación así esa contradicción desaparece." → chose ADMIN/STAFF list/detail with `userId` filter ADMIN-only (SDD §6.5) and corrected SDD §2. D-02: "Cookie HttpOnly (recomendado)". D-03: "Register crea STAFF; /users acepta role". D-04: "Env vars SEED_ADMIN_EMAIL/PASSWORD".
