@@ -143,7 +143,7 @@
   - No permitir asignar productos a categorías inactivas.
   - **Verificación:** permisos, duplicados y desactivación lógica.
 
-- [ ] **T-022 — Productos**
+- [x] **T-022 — Productos**
   - Implementar schemas, service, repository, controller y routes.
   - Crear, listar, consultar, actualizar y desactivar productos.
   - Normalizar SKU a mayúsculas y garantizar unicidad.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 21
+- Completadas: 22
 - En progreso: 0
 - Bloqueadas: 0
