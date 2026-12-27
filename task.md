@@ -106,7 +106,7 @@
   - Devolver tokens según el contrato definido.
   - **Verificación:** AC-001 a AC-005.
 
-- [ ] **T-016 — Access token y middleware de autenticación**
+- [x] **T-016 — Access token y middleware de autenticación**
   - Firmar/verificar JWT y validar expiración.
   - Implementar `authenticate`.
   - **Verificación:** tokens inválidos/expirados reciben 401; usuario inactivo no accede.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 15
+- Completadas: 16
 - En progreso: 0
 - Bloqueadas: 0
