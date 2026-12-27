@@ -84,7 +84,7 @@
   - Rechazar campos desconocidos en cuerpos de escritura.
   - **Verificación:** requests inválidos reciben 400 con detalles seguros.
 
-- [ ] **T-012 — Paginación y filtros**
+- [x] **T-012 — Paginación y filtros**
   - Crear parser compartido para `page` y `limit`.
   - Aplicar máximo 100 y whitelist de ordenamiento.
   - **Verificación:** tests de límites, defaults y parámetros no permitidos.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 11
+- Completadas: 12
 - En progreso: 0
 - Bloqueadas: 0
