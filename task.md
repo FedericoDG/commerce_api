@@ -153,7 +153,7 @@
 
 ## Fase 5 — Inventario
 
-- [ ] **T-023 — Consulta de inventario**
+- [x] **T-023 — Consulta de inventario**
   - Implementar `GET /inventory` y `GET /inventory/:productId`.
   - Respetar permisos ADMIN/STAFF.
   - **Verificación:** respuestas correctas para producto existente/inexistente.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 22
+- Completadas: 23
 - En progreso: 0
 - Bloqueadas: 0

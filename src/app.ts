@@ -6,6 +6,7 @@ import { getEnv } from './config/env.js';
 import { checkDatabaseConnection } from './config/database.js';
 import { authRouter } from './modules/auth/auth.routes.js';
 import { categoriesRouter } from './modules/categories/categories.routes.js';
+import { inventoryRouter } from './modules/inventory/inventory.routes.js';
 import { productsRouter } from './modules/products/products.routes.js';
 import { usersRouter } from './modules/users/users.routes.js';
 import { errorHandler } from './middlewares/error-handler.js';
@@ -33,6 +34,7 @@ export function createApp(): Express {
   app.use('/api/v1/users', usersRouter);
   app.use('/api/v1/categories', categoriesRouter);
   app.use('/api/v1/products', productsRouter);
+  app.use('/api/v1/inventory', inventoryRouter);
 
   app.get('/health', (_request, response) => {
     response.status(200).json({

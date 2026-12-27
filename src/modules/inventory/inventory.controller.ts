@@ -1,0 +1,26 @@
+import type { Request, Response } from 'express';
+import { getValidated } from '../../middlewares/validate.js';
+import type { PaginationQuery } from '../../shared/pagination/index.js';
+import { getInventoryByProductId, listInventory } from './inventory.service.js';
+
+export async function listInventoryController(request: Request, response: Response): Promise<void> {
+  const query = getValidated<never, never, PaginationQuery>(request).query;
+
+  if (query === undefined) {
+    throw new Error('List inventory query validation did not run');
+  }
+
+  const result = await listInventory(query);
+  response.status(200).json({ success: true, data: result.data, meta: result.meta });
+}
+
+export async function getInventoryController(request: Request, response: Response): Promise<void> {
+  const params = getValidated<never, { productId: string }>(request).params;
+
+  if (params === undefined) {
+    throw new Error('Get inventory params validation did not run');
+  }
+
+  const item = await getInventoryByProductId(params.productId);
+  response.status(200).json({ success: true, data: item });
+}
