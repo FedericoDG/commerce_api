@@ -3,6 +3,7 @@ import { getAuthenticatedUser } from '../../middlewares/authenticate.js';
 import { getValidated } from '../../middlewares/validate.js';
 import type { CreateOrderInput, OrderListQuery } from './orders.schemas.js';
 import {
+  completeManagedOrder,
   confirmManagedOrder,
   createManagedOrder,
   getManagedOrder,
@@ -52,5 +53,16 @@ export async function confirmOrderController(request: Request, response: Respons
 
   const authenticatedUser = getAuthenticatedUser(request);
   const order = await confirmManagedOrder(params.id, authenticatedUser.id);
+  response.status(200).json({ success: true, data: order });
+}
+
+export async function completeOrderController(request: Request, response: Response): Promise<void> {
+  const params = getValidated<never, { id: string }>(request).params;
+
+  if (params === undefined) {
+    throw new Error('Complete order params validation did not run');
+  }
+
+  const order = await completeManagedOrder(params.id);
   response.status(200).json({ success: true, data: order });
 }

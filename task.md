@@ -200,7 +200,7 @@
   - Proteger contra stock insuficiente, productos inactivos, doble confirmación y concurrencia.
   - **Verificación:** AC-017, AC-018, AC-019, AC-022 y AC-023.
 
-- [ ] **T-030 — Completar pedido**
+- [x] **T-030 — Completar pedido**
   - Implementar `POST /orders/:id/complete` solo ADMIN.
   - Permitir únicamente transición CONFIRMED → COMPLETED.
   - No modificar stock.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 29
+- Completadas: 30
 - En progreso: 0
 - Bloqueadas: 0

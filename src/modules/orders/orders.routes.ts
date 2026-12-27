@@ -3,6 +3,7 @@ import { authenticate } from '../../middlewares/authenticate.js';
 import { authorize } from '../../middlewares/authorize.js';
 import { validate } from '../../middlewares/validate.js';
 import {
+  completeOrderController,
   confirmOrderController,
   createOrderController,
   getOrderController,
@@ -42,4 +43,12 @@ ordersRouter.post(
   authorize('ADMIN'),
   validate({ params: orderIdParamsSchema }),
   confirmOrderController,
+);
+
+ordersRouter.post(
+  '/:id/complete',
+  authenticate,
+  authorize('ADMIN'),
+  validate({ params: orderIdParamsSchema }),
+  completeOrderController,
 );

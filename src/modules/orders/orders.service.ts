@@ -215,3 +215,34 @@ export async function confirmManagedOrder(orderId: string, userId: string): Prom
 
   return toPublicOrder(confirmedOrder);
 }
+
+export async function completeManagedOrder(orderId: string): Promise<PublicOrder> {
+  const completedOrder = await getPrisma().$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "Order" WHERE id = CAST(${orderId} AS uuid) FOR UPDATE`;
+
+    const order = await tx.order.findUnique({
+      where: { id: orderId },
+      include: { items: true },
+    });
+
+    if (order === null) {
+      throw new NotFoundError('Order not found', { orderId });
+    }
+
+    if (order.status !== 'CONFIRMED') {
+      throw new BusinessRuleError(
+        'Order cannot be completed from its current status',
+        { orderId, status: order.status },
+        'INVALID_ORDER_TRANSITION',
+      );
+    }
+
+    return tx.order.update({
+      where: { id: order.id },
+      data: { status: 'COMPLETED' },
+      include: { items: true },
+    });
+  });
+
+  return toPublicOrder(completedOrder);
+}
