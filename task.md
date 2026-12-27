@@ -100,7 +100,7 @@
   - Implementar hash y verificación con Argon2id.
   - **Verificación:** tests de hash, verificación y que el texto original nunca se persiste.
 
-- [ ] **T-015 — Registro administrativo y login**
+- [x] **T-015 — Registro administrativo y login**
   - Implementar `POST /auth/register` solo ADMIN y `POST /auth/login` público.
   - Normalizar email; impedir asignación de rol por payload de registro.
   - Devolver tokens según el contrato definido.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 14
+- Completadas: 15
 - En progreso: 0
 - Bloqueadas: 0

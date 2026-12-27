@@ -4,6 +4,7 @@ import express, { type Express } from 'express';
 import helmet from 'helmet';
 import { getEnv } from './config/env.js';
 import { checkDatabaseConnection } from './config/database.js';
+import { authRouter } from './modules/auth/auth.routes.js';
 import { errorHandler } from './middlewares/error-handler.js';
 import { notFoundHandler } from './middlewares/not-found.js';
 import { createAuthRateLimiter } from './shared/security/rate-limit.js';
@@ -25,6 +26,7 @@ export function createApp(): Express {
   app.use(cookieParser());
   app.use(express.json({ limit: JSON_BODY_LIMIT }));
   app.use('/api/v1/auth', createAuthRateLimiter());
+  app.use('/api/v1/auth', authRouter);
 
   app.get('/health', (_request, response) => {
     response.status(200).json({

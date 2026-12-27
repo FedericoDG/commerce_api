@@ -72,8 +72,8 @@ describe('common HTTP security', () => {
     const second = await request(app).post('/api/v1/auth/login').send({});
     const third = await request(app).post('/api/v1/auth/login').send({});
 
-    expect(first.status).toBe(404);
-    expect(second.status).toBe(404);
+    expect(first.status).toBe(400);
+    expect(second.status).toBe(400);
     expect(third.status).toBe(429);
     expect(third.body).toEqual({
       success: false,
