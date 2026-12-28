@@ -247,13 +247,13 @@
   - Revisar secretos, logs, CORS, rate limiting, autorización, exposición de datos y manejo de errores.
   - **Verificación:** checklist de seguridad completado sin hallazgos críticos abiertos.
 
-- [ ] **T-038 — Prueba desde cero con Docker**
+- [x] **T-038 — Prueba desde cero con Docker**
   - Eliminar volúmenes de desarrollo de forma controlada.
   - Levantar servicios, aplicar migraciones y seed.
   - Ejecutar suite de tests y comprobar Swagger.
   - **Verificación:** AC-026 y Definition of Done de la SDD.
 
-- [ ] **T-039 — Preparar repositorio de portfolio**
+- [x] **T-039 — Preparar repositorio de portfolio**
   - Revisar nombres, commits, README, ejemplos y documentación.
   - Asegurar que no haya datos personales ni secretos.
   - **Verificación:** repositorio reproducible y presentable para revisión técnica.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 37
+- Completadas: 39
 - En progreso: 0
 - Bloqueadas: 0
