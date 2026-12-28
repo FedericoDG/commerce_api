@@ -225,7 +225,7 @@
   - Evitar credenciales por defecto inseguras en producción.
   - **Verificación:** seed puede ejecutarse repetidamente sin duplicar datos ni corromper estado.
 
-- [ ] **T-034 — README**
+- [x] **T-034 — README**
   - Escribir README en inglés.
   - Incluir descripción, stack, requisitos, setup, env vars, Docker, migraciones, seed, tests y Swagger.
   - **Verificación:** una persona puede ejecutar el proyecto siguiendo solo el README.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 33
+- Completadas: 34
 - En progreso: 0
 - Bloqueadas: 0
