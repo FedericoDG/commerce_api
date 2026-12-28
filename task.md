@@ -243,7 +243,7 @@
   - Verificar ausencia de stock negativo y cambios parciales.
   - **Verificación:** AC-018, AC-022 y AC-023.
 
-- [ ] **T-037 — Revisión de seguridad**
+- [x] **T-037 — Revisión de seguridad**
   - Revisar secretos, logs, CORS, rate limiting, autorización, exposición de datos y manejo de errores.
   - **Verificación:** checklist de seguridad completado sin hallazgos críticos abiertos.
 
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 36
+- Completadas: 37
 - En progreso: 0
 - Bloqueadas: 0
