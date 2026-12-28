@@ -1,8 +1,10 @@
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
-import express, { type Express } from 'express';
+import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import helmet from 'helmet';
+import swaggerUi from 'swagger-ui-express';
 import { getEnv } from './config/env.js';
+import { openApiDocument } from './docs/openapi.js';
 import { checkDatabaseConnection } from './config/database.js';
 import { authRouter } from './modules/auth/auth.routes.js';
 import { categoriesRouter } from './modules/categories/categories.routes.js';
@@ -39,6 +41,22 @@ export function createApp(): Express {
   app.use('/api/v1/inventory', inventoryRouter);
   app.use('/api/v1/customers', customersRouter);
   app.use('/api/v1/orders', ordersRouter);
+
+  app.get('/api/docs.json', (_request, response) => {
+    response.status(200).json(openApiDocument);
+  });
+  app.use(
+    '/api/docs',
+    (_request: Request, response: Response, next: NextFunction) => {
+      response.setHeader(
+        'Content-Security-Policy',
+        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'",
+      );
+      next();
+    },
+    swaggerUi.serve,
+    swaggerUi.setup(openApiDocument),
+  );
 
   app.get('/health', (_request, response) => {
     response.status(200).json({

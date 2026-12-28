@@ -215,7 +215,7 @@
 
 ## Fase 8 — Documentación y datos de desarrollo
 
-- [ ] **T-032 — OpenAPI y Swagger**
+- [x] **T-032 — OpenAPI y Swagger**
   - Documentar todos los endpoints, schemas, roles, autenticación y errores.
   - Publicar Swagger UI.
   - **Verificación:** AC-025; probar manualmente flujos documentados.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 31
+- Completadas: 32
 - En progreso: 0
 - Bloqueadas: 0
