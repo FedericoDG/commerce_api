@@ -116,6 +116,18 @@ export const openApiDocument: Record<string, unknown> = {
           totalPages: { type: 'integer', example: 3 },
         },
       },
+      ServiceInfo: {
+        type: 'object',
+        properties: {
+          name: { type: 'string', example: 'Commerce API' },
+          version: { type: 'string', example: '1.0.0' },
+          apiVersion: { type: 'string', example: 'v1' },
+          documentation: { type: 'string', example: '/api/docs' },
+          openapi: { type: 'string', example: '/api/docs.json' },
+          health: { type: 'string', example: '/health' },
+          readiness: { type: 'string', example: '/health/ready' },
+        },
+      },
       PublicUser: {
         type: 'object',
         properties: {
@@ -374,6 +386,16 @@ export const openApiDocument: Record<string, unknown> = {
     },
   },
   paths: {
+    '/': {
+      get: {
+        tags: ['Health'],
+        summary: 'Service metadata and documentation links',
+        security: publicSecurity,
+        responses: {
+          '200': jsonResponse('Service metadata', envelope(ref('ServiceInfo'))),
+        },
+      },
+    },
     '/health': {
       get: {
         tags: ['Health'],
