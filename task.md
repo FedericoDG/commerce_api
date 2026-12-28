@@ -220,7 +220,7 @@
   - Publicar Swagger UI.
   - **Verificación:** AC-025; probar manualmente flujos documentados.
 
-- [ ] **T-033 — Seed de desarrollo**
+- [x] **T-033 — Seed de desarrollo**
   - Crear seed reproducible con usuario ADMIN y datos demostrativos.
   - Evitar credenciales por defecto inseguras en producción.
   - **Verificación:** seed puede ejecutarse repetidamente sin duplicar datos ni corromper estado.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 32
+- Completadas: 33
 - En progreso: 0
 - Bloqueadas: 0
