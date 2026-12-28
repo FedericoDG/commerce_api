@@ -4,6 +4,7 @@ import express, { type Express, type NextFunction, type Request, type Response }
 import helmet from 'helmet';
 import swaggerUi from 'swagger-ui-express';
 import { getEnv } from './config/env.js';
+import { APP_INFO } from './config/app-info.js';
 import { openApiDocument } from './docs/openapi.js';
 import { checkDatabaseConnection } from './config/database.js';
 import { authRouter } from './modules/auth/auth.routes.js';
@@ -41,6 +42,10 @@ export function createApp(): Express {
   app.use('/api/v1/inventory', inventoryRouter);
   app.use('/api/v1/customers', customersRouter);
   app.use('/api/v1/orders', ordersRouter);
+
+  app.get('/', (_request, response) => {
+    response.status(200).json({ success: true, data: APP_INFO });
+  });
 
   app.get('/api/docs.json', (_request, response) => {
     response.status(200).json(openApiDocument);

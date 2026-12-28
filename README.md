@@ -224,6 +224,7 @@ Tests use Vitest and Supertest against a real, isolated PostgreSQL database. The
 
 Base prefix: `/api/v1`. All responses are JSON.
 
+- `GET /` returns service metadata (`name`, `version`, `apiVersion`) and links to documentation and health checks.
 - Success envelope: `{ "success": true, "data": ... }`
 - Paginated envelope: `{ "success": true, "data": [...], "meta": { "page", "limit", "total", "totalPages" } }`
 - Error envelope: `{ "success": false, "error": { "code", "message", "details"? } }`
