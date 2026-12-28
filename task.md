@@ -232,12 +232,12 @@
 
 ## Fase 9 — Verificación final
 
-- [ ] **T-035 — Matriz de aceptación**
+- [x] **T-035 — Matriz de aceptación**
   - Relacionar AC-001 a AC-026 con sus tests.
   - Identificar cualquier criterio sin cobertura.
   - **Verificación:** los 26 criterios tienen evidencia reproducible.
 
-- [ ] **T-036 — Pruebas de concurrencia y atomicidad**
+- [x] **T-036 — Pruebas de concurrencia y atomicidad**
   - Ejecutar pruebas concurrentes de confirmación y movimientos.
   - Forzar fallos dentro de transacciones.
   - Verificar ausencia de stock negativo y cambios parciales.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 34
+- Completadas: 36
 - En progreso: 0
 - Bloqueadas: 0
