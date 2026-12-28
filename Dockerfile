@@ -5,6 +5,10 @@ FROM node:24-bookworm-slim AS build
 WORKDIR /app
 ENV NODE_ENV=development
 
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends openssl \
+  && rm -rf /var/lib/apt/lists/*
+
 COPY package.json package-lock.json ./
 RUN npm ci
 
