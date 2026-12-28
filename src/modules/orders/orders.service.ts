@@ -246,3 +246,59 @@ export async function completeManagedOrder(orderId: string): Promise<PublicOrder
 
   return toPublicOrder(completedOrder);
 }
+
+export async function cancelManagedOrder(orderId: string, userId: string): Promise<PublicOrder> {
+  const cancelledOrder = await getPrisma().$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "Order" WHERE id = CAST(${orderId} AS uuid) FOR UPDATE`;
+
+    const order = await tx.order.findUnique({
+      where: { id: orderId },
+      include: { items: true },
+    });
+
+    if (order === null) {
+      throw new NotFoundError('Order not found', { orderId });
+    }
+
+    if (order.status === 'CONFIRMED') {
+      const sortedItems = [...order.items].sort((first, second) =>
+        first.productId.localeCompare(second.productId),
+      );
+
+      for (const item of sortedItems) {
+        const productAfter = await tx.product.update({
+          where: { id: item.productId },
+          data: { stock: { increment: item.quantity } },
+        });
+        const stockAfter = productAfter.stock;
+        const stockBefore = stockAfter - item.quantity;
+
+        await tx.inventoryMovement.create({
+          data: {
+            productId: item.productId,
+            userId,
+            orderId: order.id,
+            type: 'ORDER_RETURN',
+            quantity: item.quantity,
+            stockBefore,
+            stockAfter,
+          },
+        });
+      }
+    } else if (order.status !== 'PENDING') {
+      throw new BusinessRuleError(
+        'Order cannot be cancelled from its current status',
+        { orderId, status: order.status },
+        'INVALID_ORDER_TRANSITION',
+      );
+    }
+
+    return tx.order.update({
+      where: { id: order.id },
+      data: { status: 'CANCELLED' },
+      include: { items: true },
+    });
+  });
+
+  return toPublicOrder(cancelledOrder);
+}

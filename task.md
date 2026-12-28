@@ -206,7 +206,7 @@
   - No modificar stock.
   - **Verificación:** transición válida y rechazos de estados inválidos.
 
-- [ ] **T-031 — Cancelar pedido**
+- [x] **T-031 — Cancelar pedido**
   - Implementar `POST /orders/:id/cancel` solo ADMIN.
   - PENDING → CANCELLED sin stock.
   - CONFIRMED → CANCELLED con ORDER_RETURN y devolución atómica.
@@ -288,6 +288,6 @@ Una tarea solo puede marcarse `[x]` cuando:
 ## Estado
 
 - Total de tareas: 39
-- Completadas: 30
+- Completadas: 31
 - En progreso: 0
 - Bloqueadas: 0
