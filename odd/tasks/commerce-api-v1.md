@@ -22,47 +22,47 @@ Status: in progress; T-001 verified.
 
 ## Tasks
 
-| ID      | Spec  | Task                                                                                           | Route  | Commit  |
-| ------- | ----- | ---------------------------------------------------------------------------------------------- | ------ | ------- |
-| T-001   | S1,S4 | Review source documents; record decisions and doubts in `docs/source-review.md`                | inline | 5018d9c |
-| T-002   | S7    | Initialize Node.js project and Git; `.gitignore`, scripts, base structure                      | inline | 5018d9c |
-| T-003   | S3,S7 | Configure TypeScript strict, ESLint, Prettier; `typecheck`, `lint`, `format:check`             | inline | 740466f |
-| T-004   | S7    | Install runtime and dev dependencies; document Vitest or Jest                                  | inline | 1ff204a |
-| T-005   | S3,S7 | Environment configuration `env.example` and `src/config/env.ts` with Zod                       | inline | af9716a |
-| T-006   | S7    | Dockerfile, `docker-compose.yml`, PostgreSQL volume and health checks                          | inline | df82382 |
-| T-007   | S7    | Prisma schema, enums, models, relations, indexes and first migration                           | inline | 0ce4424 |
-| T-008   | S5,S7 | Minimal Express app, middlewares, health check, not-found and error handler                    | inline | b27df3d |
-| T-009   | S7    | Test infrastructure with isolated PostgreSQL and helpers                                       | inline | ddd7b1d |
-| T-010   | S5,S7 | Typed application errors mapped to SDD JSON error contract                                     | inline | 2e92f11 |
-| T-011   | S3,S7 | Reusable Zod validation middleware rejecting unknown write fields                              | inline | fb32754 |
-| T-012   | S7    | Shared pagination and filter parsing with max 100 and sort whitelist                           | inline | f609a91 |
-| T-013   | S7    | Common HTTP security: CORS, Helmet, body limit, auth rate limit, no prod stack traces          | inline | 5c0998b |
-| T-014   | S7    | Password hashing and verification with Argon2id                                                | inline | ef5f46f |
-| T-015   | S5,S8 | Administrative register (ADMIN only) and public login; AC-001..AC-005                          | inline | cc22baa |
-| T-016   | S7    | Access token signing/verification and `authenticate` middleware                                | inline | 81f1f06 |
-| T-017   | S7,S8 | Refresh token rotation, hashes, expiry, family and reuse detection; AC-006                     | inline | c3865e2 |
-| T-018   | S7    | Logout and `GET /auth/me`                                                                      | inline | 852e95c |
-| T-019   | S7    | Role authorization middleware ADMIN/STAFF                                                      | inline | c40295a |
-| T-020   | S7,S8 | User administration endpoints; prevent last active ADMIN deactivation; AC-024, RB-001          | inline | ab0893d |
-| T-021   | S7    | Categories CRUD/deactivation, case-insensitive uniqueness, inactive category rule              | inline | 6997b0d |
-| T-022   | S8    | Products CRUD/deactivation, SKU normalization, filters, pagination, stock zero; AC-007..AC-010 | inline | 51a170d |
-| T-023   | S7    | Inventory queries `GET /inventory` and `GET /inventory/:productId`                             | inline | 524a38a |
-| T-024   | S7,S8 | Manual inventory movements ENTRY/EXIT with reason and atomic stock update; AC-011..AC-013      | inline | 350c4f5 |
-| T-025   | S7    | Movement audit listing/detail with filters and immutability                                    | inline | 7bd6e33 |
-| T-026   | S7    | Customer create/list/detail/update with non-unique email, no delete                            | inline | cb72a6b |
-| T-027   | S7,S8 | Create order PENDING with snapshots and backend-calculated amounts; AC-014..AC-016             | inline | 3059e73 |
-| T-028   | S7    | List/detail orders with filters, pagination and sortOrder                                      | inline | 1d485ce |
-| T-029   | S7,S8 | Confirm order transactionally with ORDER_OUT movements; AC-017..AC-019, AC-022, AC-023         | inline | 4a8970a |
-| T-030   | S7    | Complete order CONFIRMED -> COMPLETED without stock change                                     | inline | 8a7a8bf |
-| T-031   | S7,S8 | Cancel order PENDING/CONFIRMED with ORDER_RETURN for confirmed; AC-020, AC-021                 | inline | 429a042 |
-| T-032   | S7,S8 | OpenAPI documentation and Swagger UI; AC-025                                                   | inline | 1c7ae92 |
-| T-033   | S7    | Reproducible development seed with secure ADMIN                                                | inline | db12dba |
-| T-034   | S7    | README in English with setup, env, Docker, migrations, seed, tests, Swagger                    | inline | 70849ca |
-| T-035   | S8    | Acceptance matrix mapping AC-001..AC-026 to tests                                              | inline | 70849ca |
-| T-036   | S8    | Concurrency and atomicity tests; AC-018, AC-022, AC-023                                        | inline | ac477ce |
-| T-037   | S7    | Security review checklist                                                                      | inline | 5409169 |
-| 397508e |
-| pending |
+| ID    | Spec  | Task                                                                                           | Route  | Commit  |
+| ----- | ----- | ---------------------------------------------------------------------------------------------- | ------ | ------- |
+| T-001 | S1,S4 | Review source documents; record decisions and doubts in `docs/source-review.md`                | inline | 5018d9c |
+| T-002 | S7    | Initialize Node.js project and Git; `.gitignore`, scripts, base structure                      | inline | 5018d9c |
+| T-003 | S3,S7 | Configure TypeScript strict, ESLint, Prettier; `typecheck`, `lint`, `format:check`             | inline | 740466f |
+| T-004 | S7    | Install runtime and dev dependencies; document Vitest or Jest                                  | inline | 1ff204a |
+| T-005 | S3,S7 | Environment configuration `env.example` and `src/config/env.ts` with Zod                       | inline | af9716a |
+| T-006 | S7    | Dockerfile, `docker-compose.yml`, PostgreSQL volume and health checks                          | inline | df82382 |
+| T-007 | S7    | Prisma schema, enums, models, relations, indexes and first migration                           | inline | 0ce4424 |
+| T-008 | S5,S7 | Minimal Express app, middlewares, health check, not-found and error handler                    | inline | b27df3d |
+| T-009 | S7    | Test infrastructure with isolated PostgreSQL and helpers                                       | inline | ddd7b1d |
+| T-010 | S5,S7 | Typed application errors mapped to SDD JSON error contract                                     | inline | 2e92f11 |
+| T-011 | S3,S7 | Reusable Zod validation middleware rejecting unknown write fields                              | inline | fb32754 |
+| T-012 | S7    | Shared pagination and filter parsing with max 100 and sort whitelist                           | inline | f609a91 |
+| T-013 | S7    | Common HTTP security: CORS, Helmet, body limit, auth rate limit, no prod stack traces          | inline | 5c0998b |
+| T-014 | S7    | Password hashing and verification with Argon2id                                                | inline | ef5f46f |
+| T-015 | S5,S8 | Administrative register (ADMIN only) and public login; AC-001..AC-005                          | inline | cc22baa |
+| T-016 | S7    | Access token signing/verification and `authenticate` middleware                                | inline | 81f1f06 |
+| T-017 | S7,S8 | Refresh token rotation, hashes, expiry, family and reuse detection; AC-006                     | inline | c3865e2 |
+| T-018 | S7    | Logout and `GET /auth/me`                                                                      | inline | 852e95c |
+| T-019 | S7    | Role authorization middleware ADMIN/STAFF                                                      | inline | c40295a |
+| T-020 | S7,S8 | User administration endpoints; prevent last active ADMIN deactivation; AC-024, RB-001          | inline | ab0893d |
+| T-021 | S7    | Categories CRUD/deactivation, case-insensitive uniqueness, inactive category rule              | inline | 6997b0d |
+| T-022 | S8    | Products CRUD/deactivation, SKU normalization, filters, pagination, stock zero; AC-007..AC-010 | inline | 51a170d |
+| T-023 | S7    | Inventory queries `GET /inventory` and `GET /inventory/:productId`                             | inline | 524a38a |
+| T-024 | S7,S8 | Manual inventory movements ENTRY/EXIT with reason and atomic stock update; AC-011..AC-013      | inline | 350c4f5 |
+| T-025 | S7    | Movement audit listing/detail with filters and immutability                                    | inline | 7bd6e33 |
+| T-026 | S7    | Customer create/list/detail/update with non-unique email, no delete                            | inline | cb72a6b |
+| T-027 | S7,S8 | Create order PENDING with snapshots and backend-calculated amounts; AC-014..AC-016             | inline | 3059e73 |
+| T-028 | S7    | List/detail orders with filters, pagination and sortOrder                                      | inline | 1d485ce |
+| T-029 | S7,S8 | Confirm order transactionally with ORDER_OUT movements; AC-017..AC-019, AC-022, AC-023         | inline | 4a8970a |
+| T-030 | S7    | Complete order CONFIRMED -> COMPLETED without stock change                                     | inline | 8a7a8bf |
+| T-031 | S7,S8 | Cancel order PENDING/CONFIRMED with ORDER_RETURN for confirmed; AC-020, AC-021                 | inline | 429a042 |
+| T-032 | S7,S8 | OpenAPI documentation and Swagger UI; AC-025                                                   | inline | 1c7ae92 |
+| T-033 | S7    | Reproducible development seed with secure ADMIN                                                | inline | db12dba |
+| T-034 | S7    | README in English with setup, env, Docker, migrations, seed, tests, Swagger                    | inline | 70849ca |
+| T-035 | S8    | Acceptance matrix mapping AC-001..AC-026 to tests                                              | inline | 70849ca |
+| T-036 | S8    | Concurrency and atomicity tests; AC-018, AC-022, AC-023                                        | inline | ac477ce |
+| T-037 | S7    | Security review checklist                                                                      | inline | 5409169 |
+| T-038 | S7,S8 | Docker from-scratch verification; migrations, seed, live API, Swagger and tests; AC-026        | inline | 397508e |
+| T-039 | S7    | Portfolio repository review (names, commits, README, examples, docs, no secrets)               | inline | 18bf15d |
 
 ## Decisions applied
 
